@@ -1,0 +1,280 @@
+{
+  "workflow_name": "Lyzr Credit Calculator Agentic Workflow",
+  "workflow_version": "1.0.0",
+  "created_date": "2025-12-16",
+  "description": "Complete agentic workflow for the Lyzr Credit Calculator that orchestrates architecture analysis and cost estimation",
+  "workflow_structure": {
+    "nodes": [
+      {
+        "id": "manager",
+        "label": "Credit Estimation Coordinator",
+        "type": "manager",
+        "position": {"x": 400, "y": 50},
+        "description": "Orchestrates architecture analysis and cost calculation workflow",
+        "agent_id": "6941178a3cc5fbe223af93c4"
+      },
+      {
+        "id": "architect",
+        "label": "Architecture Designer Agent",
+        "type": "sub-agent",
+        "position": {"x": 150, "y": 200},
+        "description": "Analyzes problem statements and identifies required components",
+        "agent_id": "694117324f5531c6f3c6ab65"
+      },
+      {
+        "id": "cost",
+        "label": "Cost Calculator Agent",
+        "type": "sub-agent",
+        "position": {"x": 650, "y": 200},
+        "description": "Applies pricing rules and calculates costs",
+        "agent_id": "6941177d4f5531c6f3c6ab82"
+      },
+      {
+        "id": "problem_input",
+        "label": "Problem Statement Input",
+        "type": "start",
+        "position": {"x": 400, "y": -100},
+        "description": "User submits problem statement on Calculator Screen"
+      },
+      {
+        "id": "comprehensive_report",
+        "label": "Comprehensive Report",
+        "type": "end",
+        "position": {"x": 400, "y": 350},
+        "description": "Architectural design combined with financial estimates"
+      }
+    ],
+    "edges": [
+      {
+        "source": "problem_input",
+        "target": "manager",
+        "label": "Calculate Estimate"
+      },
+      {
+        "source": "manager",
+        "target": "architect",
+        "label": "Analyze Architecture"
+      },
+      {
+        "source": "manager",
+        "target": "cost",
+        "label": "Calculate Costs"
+      },
+      {
+        "source": "architect",
+        "target": "manager",
+        "label": "Component Inventory"
+      },
+      {
+        "source": "cost",
+        "target": "manager",
+        "label": "Cost Breakdown"
+      },
+      {
+        "source": "manager",
+        "target": "comprehensive_report",
+        "label": "Aggregate Results"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6941178a3cc5fbe223af93c4",
+      "agent_name": "Credit Estimation Coordinator",
+      "agent_type": "Manager",
+      "description": "Orchestrates architecture analysis and cost calculation workflow, combines architectural design with financial estimates into comprehensive report",
+      "role": "Workflow Orchestration Manager",
+      "goal": "Orchestrates architecture analysis and cost calculation workflow, combines architectural design with financial estimates into comprehensive report",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "trigger": "Calculate Estimate button on Calculator Screen",
+      "managed_agents": [
+        {
+          "id": "694117324f5531c6f3c6ab65",
+          "name": "Architecture Designer Agent",
+          "usage_description": "Analyzes problem statements and identifies required agents, knowledge bases, tools, RAI components, sessions, and memory requirements"
+        },
+        {
+          "id": "6941177d4f5531c6f3c6ab82",
+          "name": "Cost Calculator Agent",
+          "usage_description": "Applies Lyzr pricing rules to component inventory and produces itemized cost breakdown with financial projections"
+        }
+      ],
+      "tool_configs": [],
+      "responsibilities": [
+        "Receive and parse problem statements from Calculator Screen",
+        "Delegate architecture analysis to Architecture Designer Agent",
+        "Receive component inventory output from Architecture Designer",
+        "Delegate cost calculation to Cost Calculator Agent",
+        "Receive itemized cost breakdown from Cost Calculator",
+        "Aggregate and synthesize both outputs into unified report",
+        "Present comprehensive estimation report to user"
+      ]
+    },
+    {
+      "agent_id": "694117324f5531c6f3c6ab65",
+      "agent_name": "Architecture Designer Agent",
+      "agent_type": "Sub-Agent",
+      "description": "Analyzes problem statements to identify required agents, knowledge bases, tools, RAI components, sessions, and memory requirements; outputs structured component inventory",
+      "role": "Architecture Analysis Specialist",
+      "goal": "Analyzes problem statements to identify required agents, knowledge bases, tools, RAI components, sessions, and memory requirements; outputs structured component inventory",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "trigger": "Auto (via Credit Estimation Coordinator Manager)",
+      "tool_configs": [],
+      "output_format": "Structured JSON component inventory",
+      "responsibilities": [
+        "Analyze input problem statement and extract key requirements",
+        "Identify all required agents (Manager, Sub-agents, Specialized agents)",
+        "Determine necessary knowledge bases (RAG systems) and data sources",
+        "Map required tools and integrations (API connectors, databases, etc.)",
+        "Assess RAI (Responsible AI) compliance components needed",
+        "Define session management and state persistence requirements",
+        "Evaluate memory needs (short-term context, long-term knowledge)",
+        "Produce structured JSON component inventory"
+      ]
+    },
+    {
+      "agent_id": "6941177d4f5531c6f3c6ab82",
+      "agent_name": "Cost Calculator Agent",
+      "agent_type": "Sub-Agent",
+      "description": "Applies Lyzr pricing rules to component inventory; calculates creation costs, estimates monthly usage patterns, computes token consumption by model tier, produces itemized cost breakdown",
+      "role": "Financial Estimation and Pricing Specialist",
+      "goal": "Applies Lyzr pricing rules to component inventory; calculates creation costs, estimates monthly usage patterns, computes token consumption by model tier, produces itemized cost breakdown",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "trigger": "Auto (via Credit Estimation Coordinator Manager)",
+      "tool_configs": [],
+      "output_format": "Structured JSON cost analysis with itemized breakdown",
+      "responsibilities": [
+        "Parse component inventory from Architecture Designer Agent",
+        "Calculate one-time creation costs for all agents",
+        "Estimate monthly usage patterns for each component",
+        "Compute token consumption by model tier",
+        "Calculate infrastructure and tool costs",
+        "Generate itemized cost breakdown with subtotals",
+        "Provide cost optimization recommendations"
+      ],
+      "pricing_framework": {
+        "agent_creation_costs": {
+          "manager_agent": "$100 base + model tier cost",
+          "sub_agent": "$75 base + model tier cost",
+          "specialized_agent": "$50 base + model tier cost"
+        },
+        "model_tier_costs_per_1m_tokens": {
+          "gpt_4_turbo": {"input": "$30", "output": "$60"},
+          "gpt_4o": {"input": "$5", "output": "$15"},
+          "gpt_4o_mini": {"input": "$0.15", "output": "$0.60"},
+          "claude_3_5_sonnet": {"input": "$3", "output": "$15"},
+          "claude_3_opus": {"input": "$15", "output": "$30"}
+        },
+        "knowledge_base_costs": {
+          "small_kb_less_than_100_docs": "$10/month",
+          "medium_kb_100_1000_docs": "$25/month",
+          "large_kb_1000_plus_docs": "$100/month"
+        },
+        "tool_integration_costs": {
+          "api_integration": "$5/month base + usage fees",
+          "database_connection": "$10/month",
+          "third_party_service": "Variable based on service"
+        },
+        "monthly_usage_estimation_factors": {
+          "low_usage": "10K tokens/month per agent",
+          "medium_usage": "100K tokens/month per agent",
+          "high_usage": "1M tokens/month per agent"
+        }
+      }
+    }
+  ],
+  "workflow_phases": {
+    "phase_1": {
+      "name": "Analysis Trigger",
+      "description": "User submits problem statement via Calculator Screen",
+      "steps": [
+        "Parse user's problem statement",
+        "Validate input requirements",
+        "Trigger Architecture Designer Agent with full context"
+      ]
+    },
+    "phase_2": {
+      "name": "Architecture Processing",
+      "description": "Architecture Designer Agent analyzes requirements",
+      "steps": [
+        "Receive component inventory (agents, KBs, tools, RAI components, sessions)",
+        "Validate architectural design completeness",
+        "Prepare cost input data"
+      ]
+    },
+    "phase_3": {
+      "name": "Cost Calculation",
+      "description": "Cost Calculator Agent applies pricing rules",
+      "steps": [
+        "Pass component inventory to Cost Calculator Agent",
+        "Receive itemized cost breakdown",
+        "Validate financial calculations"
+      ]
+    },
+    "phase_4": {
+      "name": "Report Generation",
+      "description": "Manager aggregates and synthesizes results",
+      "steps": [
+        "Combine architecture and cost data",
+        "Create comprehensive report structure",
+        "Format for presentation to user"
+      ]
+    }
+  },
+  "expected_outputs": {
+    "architecture_component_inventory": {
+      "description": "Structured inventory of all required components",
+      "includes": [
+        "Problem analysis summary",
+        "Identified agents with specifications",
+        "Knowledge bases with document counts",
+        "Tools and integrations required",
+        "RAI compliance components",
+        "Session management requirements",
+        "Memory strategy recommendations"
+      ]
+    },
+    "financial_cost_breakdown": {
+      "description": "Itemized cost analysis with projections",
+      "includes": [
+        "One-time setup costs",
+        "Monthly operational costs",
+        "Cost projections (monthly, quarterly, annual)",
+        "Agent-by-agent cost breakdown",
+        "Knowledge base costs",
+        "Tool and integration costs",
+        "Cost optimization recommendations"
+      ]
+    },
+    "comprehensive_report": {
+      "description": "Final aggregated report for user",
+      "includes": [
+        "Report metadata and timestamps",
+        "Executive summary with key metrics",
+        "Complete architectural design",
+        "Financial estimation with all details",
+        "Implementation roadmap",
+        "Risk assessment and mitigation",
+        "Next steps and recommendations"
+      ]
+    }
+  },
+  "integration_notes": {
+    "data_flow": "Sequential - Manager -> Architecture Designer -> Cost Calculator -> Unified Report",
+    "error_handling": "Graceful error handling with clear user communication",
+    "context_management": "Context maintained across all workflow phases",
+    "validation": "Cross-validation of architecture against pricing rules",
+    "optimization": "Identify anomalies and cost optimization opportunities"
+  },
+  "deployment_status": "Ready for Testing",
+  "last_updated": "2025-12-16"
+}
